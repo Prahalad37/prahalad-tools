@@ -401,5 +401,5 @@ test('Minimal homepage presents a clean directory with simple navigation', async
   await expect(page.locator('#searchInput')).toHaveAttribute('placeholder', 'Search tools by name or task…');
   await expect(page.locator('#toolGrid [data-tool]')).toHaveCount(15);
   const columns = await page.locator('#toolGrid').evaluate((element) => getComputedStyle(element).gridTemplateColumns);
-  expect(columns.trim().split(/\\s+/)).toHaveLength(4);
+  expect(columns.trim().split(/ +/)).toHaveLength(4);
 });
