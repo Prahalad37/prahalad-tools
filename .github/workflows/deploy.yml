@@ -16,7 +16,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  quality-check:
+    name: Static QA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Run static smoke tests
+        run: python scripts/qa_smoke.py
+
   deploy:
+    needs: quality-check
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
