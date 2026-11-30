@@ -170,12 +170,12 @@ test('04 PDF merger accumulates files, reorders, removes and merges them in queu
   await input.setInputFiles(fileUpload('qa-orange.pdf', 'application/pdf', orangePdf));
   await expect(page.locator('.pdf-queue-item')).toHaveCount(2);
 
-  await page.locator('.pdf-queue-item').nth(1).getByRole('button', { name: 'Move up' }).click();
+  await page.locator('.pdf-queue-item').nth(1).getByRole('button', { name: 'Move qa-orange.pdf up' }).click();
   await expect(page.locator('.pdf-queue-info strong').nth(0)).toContainText('qa-orange.pdf');
-  await page.locator('.pdf-queue-item').nth(0).getByRole('button', { name: 'Move down' }).click();
+  await page.locator('.pdf-queue-item').nth(0).getByRole('button', { name: 'Move qa-orange.pdf down' }).click();
   await expect(page.locator('.pdf-queue-info strong').nth(0)).toContainText('qa-blue.pdf');
 
-  await page.locator('.pdf-queue-item').nth(1).getByRole('button', { name: 'Remove' }).click();
+  await page.locator('.pdf-queue-item').nth(1).getByRole('button', { name: 'Remove qa-orange.pdf' }).click();
   await expect(page.locator('.pdf-queue-item')).toHaveCount(1);
   await input.setInputFiles(fileUpload('qa-orange.pdf', 'application/pdf', orangePdf));
   await expect(page.locator('.pdf-queue-item')).toHaveCount(2);
@@ -304,7 +304,7 @@ test('11 QR generator creates and downloads a valid PNG', async ({ page }) => {
   await page.locator('#makeQr').click();
   await expect(page.locator('#toolStatus')).toContainText('QR code generated');
   await expect(page.locator('#downloadQr')).toBeEnabled();
-  await expect(page.locator('#qrResult canvas, #qrResult img').first()).toBeVisible();
+  await expect(page.locator('#qrResult img')).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#downloadQr').click();
   const output = await readDownload(await downloadPromise);
