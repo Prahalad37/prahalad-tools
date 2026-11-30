@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+      - "phase-1/**"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -12,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -72,6 +76,7 @@ jobs:
 
   deploy:
     name: Deploy verified site
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     needs:
       - quality-check
       - browser-tests

@@ -391,3 +391,15 @@ test('Responsive mobile layout keeps search and tool cards usable', async ({ pag
   await expect(page.locator('#toolGrid [data-tool]')).toHaveCount(1);
   await expect(page.locator('#toolGrid [data-tool]')).toContainText('JSON formatter');
 });
+
+test('Minimal homepage presents a clean directory with simple navigation', async ({ page }) => {
+  await expect(page.locator('h1')).toContainText('Everyday tools.');
+  await expect(page.locator('h1')).toContainText('Less friction.');
+  await expect(page.locator('.hero-art')).toHaveCount(0);
+  await expect(page.locator('.top-nav a[href="#directory"]')).toHaveText('All tools');
+  await expect(page.locator('.privacy-pill')).toContainText('Local-first');
+  await expect(page.locator('#searchInput')).toHaveAttribute('placeholder', 'Search tools by name or task…');
+  await expect(page.locator('#toolGrid [data-tool]')).toHaveCount(15);
+  const columns = await page.locator('#toolGrid').evaluate((element) => getComputedStyle(element).gridTemplateColumns);
+  expect(columns.trim().split(/ +/)).toHaveLength(4);
+});
