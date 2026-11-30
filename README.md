@@ -102,3 +102,17 @@ npm test
 ```
 
 The browser suite covers all 15 Priority A utilities plus a mobile-layout smoke test. GitHub Actions uploads the Playwright HTML report, screenshots, videos and traces as a workflow artifact when available.
+
+
+## Phase 1 — Minimal interface
+
+The Phase 1 UI refresh keeps the 15 tool-processing functions intact while simplifying the homepage and utility workspace.
+
+- Compact header with direct navigation and a local-first indicator.
+- Plain-language headline and concise product summary.
+- Searchable tool directory with category filters.
+- Reduced visual decoration, consistent cards, controls and statuses.
+- Responsive mobile layout and reduced-motion support.
+- Automated browser coverage for the homepage plus all 15 utilities.
+
+Development takes place on `phase-1/minimal-ui-redesign`. Feature-branch and pull-request runs execute QA without publishing a preview; GitHub Pages deployment remains restricted to a verified push on `main`.
