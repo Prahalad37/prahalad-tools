@@ -1,1 +1,86 @@
-# prahalad-tools
+# Prahalad Tools
+
+**Everyday computer utilities, simplified.**
+
+Prahalad Tools is a lightweight, mobile-friendly collection of 15 everyday utilities for image work, PDFs, development, marketing, security and calculations.
+
+## Live site
+
+Once GitHub Pages is enabled and the deployment workflow succeeds:
+
+- https://prahalad37.github.io/prahalad-tools/
+
+## Included utilities
+
+### Images
+1. Image resize and crop
+2. Image compression
+3. Image format conversion
+
+### PDF
+4. Merge PDFs
+5. Extract / split PDF pages
+6. Compress PDF (rasterized output; searchable text and vector quality are not preserved)
+7. Convert images to PDF
+8. Convert PDF pages to images
+
+### Developer
+9. JSON formatter / validator / minifier
+10. Text comparison (diff)
+
+### Marketing
+11. QR code generator
+12. UTM campaign URL builder
+
+### Security and everyday work
+13. Password generator (Web Crypto)
+14. UUID v4 and SHA-256 file hash
+15. Unit, date and time calculator
+
+## Run locally
+
+No build step or package installation is required.
+
+With Python installed:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000 in your browser.
+
+You can also open `index.html` directly, though some browser features (such as clipboard access) work best over localhost or HTTPS.
+
+## Deploy to GitHub Pages
+
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`.
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Push changes to `main` or run **Deploy to GitHub Pages** manually from the Actions tab.
+4. Check the workflow run and its deployment environment for the published URL.
+
+Every successful push to `main` triggers a new deployment.
+
+## Privacy and external dependencies
+
+- The app is designed for local-first processing: selected files are processed in the browser and are not intentionally uploaded to a Prahalad Tools backend.
+- Third-party JavaScript libraries are loaded from public CDNs (cdnjs, unpkg and jsDelivr). An internet connection is required to load those dependencies.
+- QR generation, PDF operations and PDF rendering depend on those external libraries.
+- Do not use this MVP with highly sensitive files until you have reviewed the code, network activity and dependencies in your own browser.
+- Password generation uses the browser's Web Crypto API. Never share generated passwords.
+
+## Known limitations
+
+- The PDF compression utility rasterizes pages to create a smaller PDF; text search, selectable text, links and vector sharpness may be lost.
+- Very large images or PDFs can exceed browser memory limits.
+- Browser support varies. Use a current version of Chrome, Edge, Firefox or Safari, preferably over HTTPS.
+- This is an MVP. Validate outputs with representative files before relying on it for business-critical work.
+
+## Project status
+
+Priority A MVP: 15 utilities implemented in a single static page. Additional testing, accessibility review, dependency pinning and performance work are recommended before broad production use.
+
+## License
+
+No open-source license has been added yet. Until a license is chosen and committed, normal copyright applies; public visibility does not by itself grant permission to reuse the code.
