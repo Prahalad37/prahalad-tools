@@ -84,3 +84,21 @@ Priority A MVP: 15 utilities implemented in a single static page. Additional tes
 ## License
 
 No open-source license has been added yet. Until a license is chosen and committed, normal copyright applies; public visibility does not by itself grant permission to reuse the code.
+
+
+## Automated browser regression tests
+
+This repository runs two quality gates before every GitHub Pages deployment:
+
+1. **Static QA** checks the HTML structure, all 15 tool registrations, accessibility metadata and JavaScript syntax.
+2. **Playwright browser QA** opens the actual site in Chromium, selects sample files, runs the utilities, checks downloaded outputs and validates calculations. Deployment is blocked if either gate fails.
+
+Run the browser suite locally:
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+The browser suite covers all 15 Priority A utilities plus a mobile-layout smoke test. GitHub Actions uploads the Playwright HTML report, screenshots, videos and traces as a workflow artifact when available.
