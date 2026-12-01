@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Format, validate and minify JSON online in your browser. Choose 2 spaces, 4 spaces or tabs, then copy or download formatted JSON." />
+  <meta name="robots" content="index,follow" />
+  <title>Free JSON Formatter &amp; Validator Online | Prahalad Tools</title>
+  <link rel="canonical" href="https://prahalad37.github.io/prahalad-tools/tools/json-formatter/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free JSON Formatter &amp; Validator Online | Prahalad Tools" />
+  <meta property="og:description" content="Format, validate and minify JSON online in your browser. Choose 2 spaces, 4 spaces or tabs, then copy or download formatted JSON." />
+  <meta property="og:url" content="https://prahalad37.github.io/prahalad-tools/tools/json-formatter/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://prahalad37.github.io/prahalad-tools/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://prahalad37.github.io/prahalad-tools/#directory"},{"@type":"ListItem","position":3,"name":"JSON formatter and validator","item":"https://prahalad37.github.io/prahalad-tools/tools/json-formatter/"}]}</script>
+</head>
+<body class="tool-page" data-tool-page="json">
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../#home" aria-label="Prahalad Tools home">
+        <span class="logo" aria-hidden="true">P</span>
+        <span><span class="brand-name">Prahalad Tools</span><br><span class="brand-sub">Everyday digital utilities</span></span>
+      </a>
+      <div class="top-right">
+        <nav class="top-nav" aria-label="Main navigation">
+          <a href="../../#directory">All tools</a>
+          <a href="https://github.com/Prahalad37/prahalad-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span> Local-first processing</span>
+      </div>
+    </header>
+    <section class="seo-intro" id="toolIntro">
+      <nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#directory">Tools</a><span aria-hidden="true">/</span><span>JSON formatter and validator</span></nav>
+      <span class="eyebrow">Prahalad Tools · Browser utility</span>
+      <h1>Format and validate JSON online</h1>
+      <p class="seo-lead">Make JSON easier to read, check whether its syntax is valid, or compress it into a compact one-line format. Choose two spaces, four spaces or tabs for indentation, then copy the result or download it as a JSON file.</p>
+      <div class="seo-feature-list"><div class="seo-feature">Validate JSON syntax</div><div class="seo-feature">Pretty-print or minify JSON</div><div class="seo-feature">Copy or download the result</div></div>
+      <h2>How to use this tool</h2>
+      <ol>
+        <li>Paste your JSON text into the Input JSON box.</li>
+        <li>Choose 2 spaces, 4 spaces or Tabs for formatted output.</li>
+        <li>Select Format / validate to create readable JSON, or Minify to remove formatting whitespace. Copy or download the output when it is ready.</li>
+      </ol>
+      <h2>Supported JSON syntax</h2>
+      <p>The formatter uses the browser's standard JSON parser. It accepts valid JSON values, including objects, arrays, strings, numbers, booleans and null. JavaScript comments, trailing commas, single-quoted strings and other non-standard JSON syntax are rejected.</p>
+      <h2>Privacy and current limits</h2>
+      <p>Your JSON text is parsed and transformed in this browser page. No JSON content is sent to a Prahalad Tools processing server, and this page does not require a third-party formatting library. There is no fixed input-size limit in the current tool; very large JSON documents may take longer to parse or use substantial browser memory. Clipboard copying depends on browser clipboard support and permission.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="seo-faq"><summary>Does the formatter check invalid JSON?</summary><p>Yes. It parses the input before formatting or minifying it. If parsing fails, the tool displays the browser's JSON syntax error.</p></details>
+      <details class="seo-faq"><summary>Can I minify JSON into one line?</summary><p>Yes. Select Minify to produce compact JSON without indentation or formatting whitespace.</p></details>
+      <details class="seo-faq"><summary>Does JSON allow comments or trailing commas?</summary><p>No. Standard JSON does not support comments or trailing commas. The formatter rejects those forms rather than silently changing them.</p></details>
+      <details class="seo-faq"><summary>Is my JSON uploaded?</summary><p>No. The JSON parsing and formatting happen inside your browser. The page has no JSON upload or processing backend.</p></details>
+    </section>
+    <section class="directory-view hide" id="directory" aria-label="Tool directory">
+      <div class="search-row"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" class="search" type="search" aria-label="Search tools" placeholder="Search tools by name or task…" autocomplete="off" /></div><span class="result-count" id="resultCount" aria-live="polite">15 tools available</span></div>
+      <div class="filters" id="filters" aria-label="Filter tools">
+        <button class="filter active" data-filter="All" type="button">All tools · 15</button><button class="filter" data-filter="Images" type="button">Images · 3</button><button class="filter" data-filter="PDF" type="button">PDF · 5</button><button class="filter" data-filter="Developer" type="button">Developer · 2</button><button class="filter" data-filter="Marketing" type="button">Marketing · 2</button><button class="filter" data-filter="Everyday" type="button">Everyday · 3</button>
+      </div>
+      <div class="section-heading"><div><h2>All tools</h2><p>Choose another utility. No account needed.</p></div></div><div class="tool-grid" id="toolGrid"></div>
+    </section>
+    <section class="work-view" id="workView" aria-live="polite">
+      <div class="back-row"><button class="back-btn" id="backBtn" type="button">← All tools</button><div class="work-head"><h2 id="workTitle">Tool</h2><p id="workDesc"></p></div></div>
+      <div class="work-card" id="toolWorkspace"></div>
+    </section>
+    <footer class="footer"><span><strong>Prahalad Tools</strong> · Be productive, not distracted.</span><span>JSON is processed locally in your browser. No JSON upload backend is used.</span></footer>
+  </main>
+  <noscript><p class="shell">Enable JavaScript to use the JSON formatter. The instructions and capability details above remain available.</p></noscript>
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>
