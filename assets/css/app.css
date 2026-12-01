@@ -328,3 +328,7 @@ a.tool-card{color:inherit;text-decoration:none}
 .tool-page .seo-intro{margin-top:30px}
 .tool-page .back-row{margin-top:20px}
 @media(max-width:640px){.seo-intro{padding:16px;margin-top:20px}.seo-feature-list{grid-template-columns:1fr}.seo-intro h1{font-size:28px}}
+
+.seo-pilot-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.seo-pilot-links a{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--blue);font-weight:650;text-decoration:none}
+.seo-pilot-links a:hover{border-color:#bdcbed;background:#f8faff}
