@@ -416,7 +416,8 @@ test('The published tools have crawlable dedicated SEO routes', async ({ page })
     { slug: 'images-to-pdf', title: 'Convert Images to PDF Online | Prahalad Tools', h1: 'Convert images to PDF', selector: '#imageFiles' },
     { slug: 'pdf-to-images', title: 'Convert PDF to PNG Images Online | Prahalad Tools', h1: 'Convert PDF pages to PNG images', selector: '#renderScale' },
     { slug: 'json-formatter', title: 'Free JSON Formatter & Validator Online | Prahalad Tools', h1: 'Format and validate JSON online', selector: '#jsonInput' },
-    { slug: 'text-diff', title: 'Free Text Diff Checker Online | Prahalad Tools', h1: 'Compare text and code online', selector: '#diffA' }
+    { slug: 'text-diff', title: 'Free Text Diff Checker Online | Prahalad Tools', h1: 'Compare text and code online', selector: '#diffA' },
+    { slug: 'qr-code-generator', title: 'Free QR Code Generator Online | Prahalad Tools', h1: 'Generate a QR code online', selector: '#qrText' }
   ];
   for (const route of routes) {
     await page.goto('/tools/' + route.slug + '/');
@@ -432,7 +433,7 @@ test('The published tools have crawlable dedicated SEO routes', async ({ page })
   }
 });
 
-test('Homepage exposes direct crawlable links to all ten published tool pages', async ({ page }) => {
+test('Homepage exposes direct crawlable links to all eleven published tool pages', async ({ page }) => {
   await page.goto('/');
   const routes = [
     ['image-resize', 'tools/image-resize/'],
@@ -444,18 +445,19 @@ test('Homepage exposes direct crawlable links to all ten published tool pages', 
     ['images-pdf', 'tools/images-to-pdf/'],
     ['pdf-images', 'tools/pdf-to-images/'],
     ['json', 'tools/json-formatter/'],
-    ['diff', 'tools/text-diff/']
+    ['diff', 'tools/text-diff/'],
+    ['qr', 'tools/qr-code-generator/']
   ];
   for (const [id, href] of routes) {
     await expect(page.locator('#toolGrid a[data-tool="' + id + '"]')).toHaveAttribute('href', href);
   }
 });
 
-test('Sitemap and robots files expose the ten published tool URLs', async ({ page }) => {
+test('Sitemap and robots files expose the eleven published tool URLs', async ({ page }) => {
   const sitemapResponse = await page.request.get('/sitemap.xml');
   expect(sitemapResponse.ok()).toBeTruthy();
   const sitemap = await sitemapResponse.text();
-  for (const slug of ['image-resize', 'image-compressor', 'image-converter', 'pdf-merger', 'pdf-splitter', 'pdf-compressor', 'images-to-pdf', 'pdf-to-images', 'json-formatter', 'text-diff']) {
+  for (const slug of ['image-resize', 'image-compressor', 'image-converter', 'pdf-merger', 'pdf-splitter', 'pdf-compressor', 'images-to-pdf', 'pdf-to-images', 'json-formatter', 'text-diff', 'qr-code-generator']) {
     expect(sitemap).toContain('/tools/' + slug + '/');
   }
   const robotsResponse = await page.request.get('/robots.txt');
