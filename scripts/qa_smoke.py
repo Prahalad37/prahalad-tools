@@ -31,6 +31,7 @@ SEO_PAGES = {
     "qr": "qr-code-generator",
     "utm": "utm-builder",
     "password": "password-generator",
+    "uuid-hash": "uuid-hash",
 }
 
 

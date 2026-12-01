@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Generate a UUID version 4 identifier and calculate a SHA-256 digest for a selected file in your browser. Copy the UUID or 64-character hexadecimal hash when it is ready." />
+  <meta name="robots" content="index,follow" />
+  <title>UUID v4 Generator &amp; SHA-256 File Hash | Prahalad Tools</title>
+  <link rel="canonical" href="https://prahalad37.github.io/prahalad-tools/tools/uuid-hash/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="UUID v4 Generator &amp; SHA-256 File Hash | Prahalad Tools" />
+  <meta property="og:description" content="Generate a UUID version 4 identifier and calculate a SHA-256 digest for a selected file in your browser. Copy the UUID or 64-character hexadecimal hash when it is ready." />
+  <meta property="og:url" content="https://prahalad37.github.io/prahalad-tools/tools/uuid-hash/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://prahalad37.github.io/prahalad-tools/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://prahalad37.github.io/prahalad-tools/#directory"},{"@type":"ListItem","position":3,"name":"UUID generation and file hashing","item":"https://prahalad37.github.io/prahalad-tools/tools/uuid-hash/"}]}</script>
+</head>
+<body class="tool-page" data-tool-page="uuid-hash">
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../#home" aria-label="Prahalad Tools home">
+        <span class="logo" aria-hidden="true">P</span>
+        <span><span class="brand-name">Prahalad Tools</span><br><span class="brand-sub">Everyday digital utilities</span></span>
+      </a>
+      <div class="top-right">
+        <nav class="top-nav" aria-label="Main navigation">
+          <a href="../../#directory">All tools</a>
+          <a href="https://github.com/Prahalad37/prahalad-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span> Local-first processing</span>
+      </div>
+    </header>
+    <section class="seo-intro" id="toolIntro">
+      <nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#directory">Tools</a><span aria-hidden="true">/</span><span>UUID generation and file hashing</span></nav>
+      <span class="eyebrow">Prahalad Tools · Browser utility</span>
+      <h1>Generate UUID v4 and SHA-256 hashes</h1>
+      <p class="seo-lead">Create a UUID v4 identifier or calculate a SHA-256 checksum for a file. UUID generation uses browser cryptography; file hashing reads the selected file locally and displays its digest in hexadecimal.</p>
+      <div class="seo-feature-list"><div class="seo-feature">Generate UUID v4 identifiers</div><div class="seo-feature">Calculate a SHA-256 file digest</div><div class="seo-feature">Copy UUIDs and hexadecimal hashes</div></div>
+      <h2>How to use this tool</h2>
+      <ol>
+        <li>Select Generate UUID to create a new version 4 identifier, then use Copy UUID when needed.</li>
+        <li>For a file checksum, choose a file from your device in the SHA-256 section.</li>
+        <li>Select Calculate SHA-256. Copy the resulting hexadecimal digest to compare with a trusted checksum.</li>
+      </ol>
+      <h2>UUID v4 and SHA-256 explained</h2>
+      <p>A UUID v4 is a 128-bit identifier in the standard UUID format, with version and variant bits reserved by the specification and the remaining bits generated randomly. SHA-256 produces a 256-bit digest of the selected file bytes, displayed as 64 hexadecimal characters. The digest can help compare file integrity, but it does not encrypt or recover the file contents.</p>
+      <h2>Privacy and current limits</h2>
+      <p>UUID generation and hashing use browser cryptography APIs. The selected file is read in your browser and is not uploaded to a Prahalad Tools processing server. The current SHA-256 implementation reads the full file into memory and rejects files larger than 300 MB; available device memory may limit practical file size further. Use a trusted expected checksum when verifying a download, and remember that matching hashes alone do not tell you whether the source itself is trustworthy.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="seo-faq"><summary>What is a UUID v4 used for?</summary><p>A UUID v4 is a randomly generated identifier that can be used to label records, files or application objects.</p></details>
+      <details class="seo-faq"><summary>What does a SHA-256 file hash show?</summary><p>It produces a fixed-length digest of the file bytes. You can compare it with a checksum from a trusted source to check whether the bytes match.</p></details>
+      <details class="seo-faq"><summary>What is the current file-size limit?</summary><p>The current in-memory implementation accepts files up to 300 MB. Larger files are rejected, and available browser memory can affect practical limits.</p></details>
+      <details class="seo-faq"><summary>Is my file uploaded or stored?</summary><p>No. The selected file is read in your browser for hashing and is not uploaded to a processing server by this tool.</p></details>
+    </section>
+    <section class="directory-view hide" id="directory" aria-label="Tool directory">
+      <div class="search-row"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" class="search" type="search" aria-label="Search tools" placeholder="Search tools by name or task…" autocomplete="off" /></div><span class="result-count" id="resultCount" aria-live="polite">15 tools available</span></div>
+      <div class="filters" id="filters" aria-label="Filter tools">
+        <button class="filter active" data-filter="All" type="button">All tools · 15</button><button class="filter" data-filter="Images" type="button">Images · 3</button><button class="filter" data-filter="PDF" type="button">PDF · 5</button><button class="filter" data-filter="Developer" type="button">Developer · 2</button><button class="filter" data-filter="Marketing" type="button">Marketing · 2</button><button class="filter" data-filter="Everyday" type="button">Everyday · 3</button>
+      </div>
+      <div class="section-heading"><div><h2>All tools</h2><p>Choose another utility. No account needed.</p></div></div><div class="tool-grid" id="toolGrid"></div>
+    </section>
+    <section class="work-view" id="workView" aria-live="polite">
+      <div class="back-row"><button class="back-btn" id="backBtn" type="button">← All tools</button><div class="work-head"><h2 id="workTitle">Tool</h2><p id="workDesc"></p></div></div>
+      <div class="work-card" id="toolWorkspace"></div>
+    </section>
+    <footer class="footer"><span><strong>Prahalad Tools</strong> · Be productive, not distracted.</span><span>UUID generation and file hashing run locally in your browser. No file upload backend is used.</span></footer>
+  </main>
+  <noscript><p class="shell">Enable JavaScript to use the UUID and SHA-256 tools. The instructions and capability details above remain available.</p></noscript>
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>
