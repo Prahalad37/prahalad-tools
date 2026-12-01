@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Compare two text or code versions line by line in your browser. Review unchanged lines, additions and deletions with a concise change count." />
+  <meta name="robots" content="index,follow" />
+  <title>Free Text Diff Checker Online | Prahalad Tools</title>
+  <link rel="canonical" href="https://prahalad37.github.io/prahalad-tools/tools/text-diff/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Text Diff Checker Online | Prahalad Tools" />
+  <meta property="og:description" content="Compare two text or code versions line by line in your browser. Review unchanged lines, additions and deletions with a concise change count." />
+  <meta property="og:url" content="https://prahalad37.github.io/prahalad-tools/tools/text-diff/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://prahalad37.github.io/prahalad-tools/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://prahalad37.github.io/prahalad-tools/#directory"},{"@type":"ListItem","position":3,"name":"Text and code comparison","item":"https://prahalad37.github.io/prahalad-tools/tools/text-diff/"}]}</script>
+</head>
+<body class="tool-page" data-tool-page="diff">
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../#home" aria-label="Prahalad Tools home">
+        <span class="logo" aria-hidden="true">P</span>
+        <span><span class="brand-name">Prahalad Tools</span><br><span class="brand-sub">Everyday digital utilities</span></span>
+      </a>
+      <div class="top-right">
+        <nav class="top-nav" aria-label="Main navigation">
+          <a href="../../#directory">All tools</a>
+          <a href="https://github.com/Prahalad37/prahalad-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span> Local-first processing</span>
+      </div>
+    </header>
+    <section class="seo-intro" id="toolIntro">
+      <nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#directory">Tools</a><span aria-hidden="true">/</span><span>Text and code comparison</span></nav>
+      <span class="eyebrow">Prahalad Tools · Browser utility</span>
+      <h1>Compare text and code online</h1>
+      <p class="seo-lead">Compare an original and an updated version of plain text or code. The line-based diff marks unchanged lines, additions and deletions, and summarizes how many lines were added or removed. Both inputs stay in your browser.</p>
+      <div class="seo-feature-list"><div class="seo-feature">Compare two text or code versions</div><div class="seo-feature">Highlight added, removed and unchanged lines</div><div class="seo-feature">Count additions and deletions</div></div>
+      <h2>How to use this tool</h2>
+      <ol>
+        <li>Paste the earlier version into Original text / code.</li>
+        <li>Paste the updated version into New text / code.</li>
+        <li>Select Compare versions to see unchanged, added and deleted lines plus the change summary. Use Clear to start a fresh comparison.</li>
+      </ol>
+      <h2>How the text comparison works</h2>
+      <p>The tool compares lines using a longest-common-subsequence style algorithm. Matching lines are shown as unchanged, lines found only in the updated text are marked as additions, and lines found only in the original are marked as deletions. Comparison is line-based rather than syntax-aware, so it does not parse programming languages or understand code structure.</p>
+      <h2>Privacy and current limits</h2>
+      <p>Both text inputs are compared locally in your browser; no text is sent to a Prahalad Tools processing server. The current implementation creates a dynamic-programming matrix and rejects comparisons when the product of the two line counts exceeds 1,200,000. Memory and processing time grow with input size, so keep each side to roughly 1,000 lines or fewer for a responsive comparison. The tool is intended for plain text and code snippets, not binary files or syntax-aware review.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="seo-faq"><summary>Can I compare source code?</summary><p>Yes. Paste code into the two text areas. The comparison is line-based and does not parse language syntax or build a Git patch.</p></details>
+      <details class="seo-faq"><summary>Are whitespace changes shown?</summary><p>Yes. Lines are compared as text, so a whitespace difference can make a line appear as removed and added.</p></details>
+      <details class="seo-faq"><summary>How large can the comparison be?</summary><p>The tool blocks comparisons when the product of the two line counts exceeds 1,200,000. Keep inputs reasonably small; roughly 1,000 lines per side is a practical guide.</p></details>
+      <details class="seo-faq"><summary>Is my text uploaded?</summary><p>No. The comparison runs in your browser and does not upload either text input to a processing server.</p></details>
+    </section>
+    <section class="directory-view hide" id="directory" aria-label="Tool directory">
+      <div class="search-row"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" class="search" type="search" aria-label="Search tools" placeholder="Search tools by name or task…" autocomplete="off" /></div><span class="result-count" id="resultCount" aria-live="polite">15 tools available</span></div>
+      <div class="filters" id="filters" aria-label="Filter tools">
+        <button class="filter active" data-filter="All" type="button">All tools · 15</button><button class="filter" data-filter="Images" type="button">Images · 3</button><button class="filter" data-filter="PDF" type="button">PDF · 5</button><button class="filter" data-filter="Developer" type="button">Developer · 2</button><button class="filter" data-filter="Marketing" type="button">Marketing · 2</button><button class="filter" data-filter="Everyday" type="button">Everyday · 3</button>
+      </div>
+      <div class="section-heading"><div><h2>All tools</h2><p>Choose another utility. No account needed.</p></div></div><div class="tool-grid" id="toolGrid"></div>
+    </section>
+    <section class="work-view" id="workView" aria-live="polite">
+      <div class="back-row"><button class="back-btn" id="backBtn" type="button">← All tools</button><div class="work-head"><h2 id="workTitle">Tool</h2><p id="workDesc"></p></div></div>
+      <div class="work-card" id="toolWorkspace"></div>
+    </section>
+    <footer class="footer"><span><strong>Prahalad Tools</strong> · Be productive, not distracted.</span><span>Text comparison runs locally in your browser. No text upload backend is used.</span></footer>
+  </main>
+  <noscript><p class="shell">Enable JavaScript to use the text comparison tool. The instructions and capability details above remain available.</p></noscript>
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>
