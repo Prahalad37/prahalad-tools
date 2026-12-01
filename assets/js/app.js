@@ -30,7 +30,8 @@
       'qr':'tools/qr-code-generator/',
       'utm':'tools/utm-builder/',
       'password':'tools/password-generator/',
-      'uuid-hash':'tools/uuid-hash/'
+      'uuid-hash':'tools/uuid-hash/',
+      'calculator':'tools/unit-date-time-calculator/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);
