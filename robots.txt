@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prahalad37.github.io/prahalad-tools/sitemap.xml

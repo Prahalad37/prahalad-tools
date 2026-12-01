@@ -403,3 +403,52 @@ test('Minimal homepage presents a clean directory with simple navigation', async
   const columns = await page.locator('#toolGrid').evaluate((element) => getComputedStyle(element).gridTemplateColumns);
   expect(columns.trim().split(/ +/)).toHaveLength(4);
 });
+
+
+test('The first five tools have crawlable dedicated SEO routes', async ({ page }) => {
+  const routes = [
+    { slug: 'image-resize', title: 'Free Image Resizer & Crop Tool | Prahalad Tools', h1: 'Resize images online', selector: '#imgFile' },
+    { slug: 'image-compressor', title: 'Free Image Compressor Online | Prahalad Tools', h1: 'Compress images online', selector: '#maxWidth' },
+    { slug: 'image-converter', title: 'Free Image Format Converter: PNG, JPG & WebP | Prahalad Tools', h1: 'Convert image formats online', selector: '#imgOutFormat' },
+    { slug: 'pdf-merger', title: 'Merge PDF Files Online Free | Prahalad Tools', h1: 'Merge PDF files online', selector: '#pdfFiles' },
+    { slug: 'pdf-splitter', title: 'Split PDF & Extract Pages Online | Prahalad Tools', h1: 'Split a PDF and extract pages', selector: '#pageRanges' }
+  ];
+  for (const route of routes) {
+    await page.goto('/tools/' + route.slug + '/');
+    await expect(page).toHaveTitle(route.title);
+    await expect(page.locator('h1')).toHaveText(route.h1);
+    await expect(page.locator('#workView')).toHaveClass(/show/);
+    await expect(page.locator(route.selector)).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',
+      'https://prahalad37.github.io/prahalad-tools/tools/' + route.slug + '/');
+    const schemaText = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(JSON.parse(schemaText)['@type']).toBe('BreadcrumbList');
+    await expect(page.locator('.seo-intro')).toBeVisible();
+  }
+});
+
+test('Homepage exposes direct crawlable links to all five pilot pages', async ({ page }) => {
+  await page.goto('/');
+  const routes = [
+    ['image-resize', 'tools/image-resize/'],
+    ['image-compress', 'tools/image-compressor/'],
+    ['image-convert', 'tools/image-converter/'],
+    ['pdf-merge', 'tools/pdf-merger/'],
+    ['pdf-split', 'tools/pdf-splitter/']
+  ];
+  for (const [id, href] of routes) {
+    await expect(page.locator('#toolGrid a[data-tool="' + id + '"]')).toHaveAttribute('href', href);
+  }
+});
+
+test('Sitemap and robots files expose the five published tool URLs', async ({ page }) => {
+  const sitemapResponse = await page.request.get('/sitemap.xml');
+  expect(sitemapResponse.ok()).toBeTruthy();
+  const sitemap = await sitemapResponse.text();
+  for (const slug of ['image-resize', 'image-compressor', 'image-converter', 'pdf-merger', 'pdf-splitter']) {
+    expect(sitemap).toContain('/tools/' + slug + '/');
+  }
+  const robotsResponse = await page.request.get('/robots.txt');
+  expect(robotsResponse.ok()).toBeTruthy();
+  expect(await robotsResponse.text()).toContain('sitemap.xml');
+});

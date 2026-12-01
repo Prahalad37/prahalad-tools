@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Combine multiple PDF files into one document in your browser. Add files one at a time, reorder them and remove unwanted PDFs before merging." />
+  <meta name="robots" content="index,follow" />
+  <title>Merge PDF Files Online Free | Prahalad Tools</title>
+  <link rel="canonical" href="https://prahalad37.github.io/prahalad-tools/tools/pdf-merger/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Merge PDF Files Online Free | Prahalad Tools" />
+  <meta property="og:description" content="Combine multiple PDF files into one document in your browser. Add files one at a time, reorder them and remove unwanted PDFs before merging." />
+  <meta property="og:url" content="https://prahalad37.github.io/prahalad-tools/tools/pdf-merger/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://prahalad37.github.io/prahalad-tools/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://prahalad37.github.io/prahalad-tools/#directory"},{"@type":"ListItem","position":3,"name":"Merge PDF files online","item":"https://prahalad37.github.io/prahalad-tools/tools/pdf-merger/"}]}</script>
+</head>
+<body class="tool-page" data-tool-page="pdf-merge">
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../#home" aria-label="Prahalad Tools home">
+        <span class="logo" aria-hidden="true">P</span>
+        <span><span class="brand-name">Prahalad Tools</span><br><span class="brand-sub">Everyday digital utilities</span></span>
+      </a>
+      <div class="top-right">
+        <nav class="top-nav" aria-label="Main navigation">
+          <a href="../../#directory">All tools</a>
+          <a href="https://github.com/Prahalad37/prahalad-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span> Local-first processing</span>
+      </div>
+    </header>
+    <section class="seo-intro" id="toolIntro">
+      <nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#directory">Tools</a><span aria-hidden="true">/</span><span>Merge PDF files online</span></nav>
+      <span class="eyebrow">Prahalad Tools · Browser utility</span>
+      <h1>Merge PDF files online</h1>
+      <p class="seo-lead">Combine multiple PDF documents into one PDF. Add files individually or select several together, arrange their order with Move up and Move down, remove files you do not need, and download the merged document.</p>
+      <div class="seo-feature-list"><div class="seo-feature">Add PDFs one at a time or in batches</div><div class="seo-feature">Reorder and remove files before merging</div><div class="seo-feature">Preserve the selected document order</div></div>
+      <h2>How to use this tool</h2><ol><li>Choose Add PDF files and select the first document.</li><li>Add more PDFs. Use Move up, Move down and Remove to set the final order.</li><li>Select Merge PDFs and download the combined document.</li></ol>
+      <h2>Formats and capabilities</h2><p>The merger accepts PDF documents. Pages from each selected file are appended in the order shown in the merge queue.</p>
+      <h2>Privacy and current limits</h2><p>Each individual PDF has a 150 MB soft size limit in the current browser implementation. The browser must have enough memory to load and merge the selected documents. Selected files are processed in your browser; this starter does not send them to a file-processing server. The page loads its application libraries from public CDNs.</p>
+      <h2>Frequently asked questions</h2><details class="seo-faq"><summary>Can I add PDFs one by one?</summary><p>Yes. Each new file selection is added to the existing queue instead of replacing files already selected.</p></details><details class="seo-faq"><summary>Can I change the page order?</summary><p>You can change the order of whole PDF documents with Move up and Move down before merging.</p></details><details class="seo-faq"><summary>Are my PDFs uploaded?</summary><p>No processing server is used. PDF files are read and merged in your browser; application libraries are loaded from public CDNs.</p></details>
+    </section>
+    <section class="directory-view hide" id="directory" aria-label="Tool directory">
+      <div class="search-row"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" class="search" type="search" aria-label="Search tools" placeholder="Search tools by name or task…" autocomplete="off" /></div><span class="result-count" id="resultCount" aria-live="polite">15 tools available</span></div>
+      <div class="filters" id="filters" aria-label="Filter tools">
+        <button class="filter active" data-filter="All" type="button">All tools · 15</button><button class="filter" data-filter="Images" type="button">Images · 3</button><button class="filter" data-filter="PDF" type="button">PDF · 5</button><button class="filter" data-filter="Developer" type="button">Developer · 2</button><button class="filter" data-filter="Marketing" type="button">Marketing · 2</button><button class="filter" data-filter="Everyday" type="button">Everyday · 3</button>
+      </div>
+      <div class="section-heading"><div><h2>All tools</h2><p>Choose another utility. No account needed.</p></div></div><div class="tool-grid" id="toolGrid"></div>
+    </section>
+    <section class="work-view" id="workView" aria-live="polite">
+      <div class="back-row"><button class="back-btn" id="backBtn" type="button">← All tools</button><div class="work-head"><h2 id="workTitle">Tool</h2><p id="workDesc"></p></div></div>
+      <div class="work-card" id="toolWorkspace"></div>
+    </section>
+    <footer class="footer"><span><strong>Prahalad Tools</strong> · Be productive, not distracted.</span><span>Files are processed in your browser where supported. No file-upload backend is used in this starter.</span></footer>
+  </main>
+  <noscript><p class="shell">Enable JavaScript to use this browser-based tool. The instructions and feature information above remain available.</p></noscript>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="../../assets/js/app.js" defer></script>
+  <script type="module" src="../../assets/js/pdfjs-loader.js"></script>
+</body>
+</html>
