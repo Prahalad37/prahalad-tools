@@ -24,7 +24,8 @@
       'pdf-split':'tools/pdf-splitter/',
       'pdf-compress':'tools/pdf-compressor/',
       'images-pdf':'tools/images-to-pdf/',
-      'pdf-images':'tools/pdf-to-images/'
+      'pdf-images':'tools/pdf-to-images/',
+      'json':'tools/json-formatter/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);
@@ -57,7 +58,9 @@
     function field(id,label,value,type='text',help=''){return `<div class="field"><label for="${id}">${label}</label><input class="control" id="${id}" type="${type}" value="${value}"/>${help?`<small>${help}</small>`:''}</div>`;}
     function selectField(id,label,options){return `<div class="field"><label for="${id}">${label}</label><select class="control" id="${id}">${options.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;}
     function renderTool(id){
-      const head=note();
+      const head=id==='json'
+        ? '<div class="privacy-note"><span>🔒</span><span><b>Privacy by design.</b> JSON is parsed and transformed inside this browser page. No JSON content is uploaded to a processing server.</span></div>'
+        : note();
       if(id==='image-resize')return `${head}<div class="split-layout"><div>${fileField('imgFile','Choose an image','image/*')}<p class="preview-label">SOURCE PREVIEW</p><div class="preview-box" id="imgPreview"><div class="preview-placeholder">Your image preview will appear here.</div></div></div><div><div class="field-grid">${field('outW','Output width (px)','1200','number')}${field('outH','Output height (px)','800','number')}</div><div class="field-grid">${field('cropX','Crop left (%)','0','number')}${field('cropY','Crop top (%)','0','number')}${field('cropW','Crop width (%)','100','number')}${field('cropH','Crop height (%)','100','number')}</div>${selectField('imgOutFormat','Output format',[['image/png','PNG'],['image/jpeg','JPG'],['image/webp','WebP']])}</div></div><div class="actions"><button class="btn" id="processImage">Crop & resize image</button></div><div id="toolStatus" class="status"></div><div id="imageOutput"></div><p class="tool-footnote">Crop values are percentages of the original image. For JPG, transparent areas are filled with white.</p>`;
       if(id==='image-compress')return `${head}<div class="split-layout"><div>${fileField('imgFile','Choose an image','image/*')}<p class="preview-label">SOURCE PREVIEW</p><div class="preview-box" id="imgPreview"><div class="preview-placeholder">Your image preview will appear here.</div></div></div><div>${field('maxWidth','Maximum width (px; 0 = keep original)','1920','number')}<div class="field"><label for="quality">Quality: <span id="qualityVal">0.78</span></label><input id="quality" class="control" type="range" min="0.2" max="1" step="0.01" value="0.78"/></div>${selectField('imgOutFormat','Output format',[['image/webp','WebP (recommended)'],['image/jpeg','JPG'],['image/png','PNG (lossless)']])}</div></div><div class="actions"><button class="btn" id="processImage">Compress image</button></div><div id="toolStatus" class="status"></div><div id="imageOutput"></div><p class="tool-footnote">PNG is lossless, so the quality slider does not reduce its image quality. Actual file-size reduction depends on the source image.</p>`;
       if(id==='image-convert')return `${head}<div class="split-layout"><div>${fileField('imgFile','Choose an image','image/*')}<p class="preview-label">SOURCE PREVIEW</p><div class="preview-box" id="imgPreview"><div class="preview-placeholder">Your image preview will appear here.</div></div></div><div>${selectField('imgOutFormat','Convert to',[['image/png','PNG'],['image/jpeg','JPG'],['image/webp','WebP']])}<div class="field"><label for="convertQuality">Quality for JPG / WebP: <span id="qualityVal">0.9</span></label><input id="convertQuality" class="control" type="range" min="0.2" max="1" step="0.01" value="0.9"/></div></div></div><div class="actions"><button class="btn" id="processImage">Convert image</button></div><div id="toolStatus" class="status"></div><div id="imageOutput"></div><p class="tool-footnote">Converting transparent PNG/WebP to JPG replaces transparency with a white background.</p>`;

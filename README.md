@@ -120,7 +120,7 @@ Development takes place on `phase-1/minimal-ui-redesign`. Feature-branch and pul
 
 ## Phase 2 — Dedicated tool pages and SEO
 
-The first batch publishes standalone, crawlable pages for eight high-priority tools:
+The first batch publishes standalone, crawlable pages for nine high-priority tools:
 
 - `/tools/image-resize/`
 - `/tools/image-compressor/`
@@ -130,7 +130,8 @@ The first batch publishes standalone, crawlable pages for eight high-priority to
 - `/tools/pdf-compressor/`
 - `/tools/images-to-pdf/`
 - `/tools/pdf-to-images/`
+- `/tools/json-formatter/`
 
-The pages use one shared CSS and JavaScript runtime while keeping unique, source-rendered titles, descriptions, canonical URLs, breadcrumb structured data, instructions and tool-specific limitations. The homepage uses direct anchor links to all eight published pages.
+The pages use one shared CSS and JavaScript runtime while keeping unique, source-rendered titles, descriptions, canonical URLs, breadcrumb structured data, instructions and tool-specific limitations. The homepage uses direct anchor links to all nine published pages.
 
-The pages are static GitHub Pages documents. Selected files continue to be processed in the browser; no file-processing backend is introduced. The remaining seven tools stay available from the homepage workspace and will receive dedicated pages in the next priority batches. The PDF compressor page explains its rasterized output, file/page limits and the fact that output size is not guaranteed to decrease. The Images to PDF page documents A4, US Letter and image-fit page sizes, white backgrounds for transparency, and browser-memory limits. The PDF to Images page documents PNG-in-ZIP output, 0.75×–3× rendering scale, the 100 MB / 100-page limits, and the loss of selectable document elements in raster images.
+The pages are static GitHub Pages documents. Selected files continue to be processed in the browser; no file-processing backend is introduced. The remaining six tools stay available from the homepage workspace and will receive dedicated pages in the next priority batches. The PDF compressor page explains its rasterized output, file/page limits and the fact that output size is not guaranteed to decrease. The Images to PDF page documents A4, US Letter and image-fit page sizes, white backgrounds for transparency, and browser-memory limits. The PDF to Images page documents PNG-in-ZIP output, 0.75×–3× rendering scale, the 100 MB / 100-page limits, and the loss of selectable document elements in raster images. The JSON Formatter page documents JSON syntax validation, pretty printing, minification, clipboard/download actions and in-browser processing.

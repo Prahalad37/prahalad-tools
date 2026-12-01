@@ -26,6 +26,7 @@ SEO_PAGES = {
     "pdf-compress": "pdf-compressor",
     "images-pdf": "images-to-pdf",
     "pdf-images": "pdf-to-images",
+    "json": "json-formatter",
 }
 
 
