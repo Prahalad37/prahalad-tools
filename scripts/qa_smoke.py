@@ -27,6 +27,7 @@ SEO_PAGES = {
     "images-pdf": "images-to-pdf",
     "pdf-images": "pdf-to-images",
     "json": "json-formatter",
+    "diff": "text-diff",
 }
 
 
