@@ -21,7 +21,8 @@
       'image-compress':'tools/image-compressor/',
       'image-convert':'tools/image-converter/',
       'pdf-merge':'tools/pdf-merger/',
-      'pdf-split':'tools/pdf-splitter/'
+      'pdf-split':'tools/pdf-splitter/',
+      'pdf-compress':'tools/pdf-compressor/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);

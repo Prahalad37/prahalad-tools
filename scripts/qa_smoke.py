@@ -17,12 +17,13 @@ APP_JS = ROOT / "assets/js/app.js"
 PDFJS_LOADER = ROOT / "assets/js/pdfjs-loader.js"
 CSS = ROOT / "assets/css/app.css"
 SITE_BASE = "https://prahalad37.github.io/prahalad-tools/"
-PILOT_PAGES = {
+SEO_PAGES = {
     "image-resize": "image-resize",
     "image-compress": "image-compressor",
     "image-convert": "image-converter",
     "pdf-merge": "pdf-merger",
     "pdf-split": "pdf-splitter",
+    "pdf-compress": "pdf-compressor",
 }
 
 
@@ -140,7 +141,7 @@ def main():
         fail(f"Homepage JSON-LD is invalid: {error}")
     checks.append((home_schema.get("@type") == "WebSite", "Homepage WebSite JSON-LD is valid"))
 
-    for tool_id, slug in PILOT_PAGES.items():
+    for tool_id, slug in SEO_PAGES.items():
         page_path = ROOT / "tools" / slug / "index.html"
         page_source, page = load_page(page_path)
         canonical = f"{SITE_BASE}tools/{slug}/"
@@ -164,15 +165,15 @@ def main():
             (f"tools/{slug}/" in home.links, f"Homepage has a crawlable link to {slug}"),
         ])
 
-    pilot_titles = [load_page(ROOT / "tools" / slug / "index.html")[1].title for slug in PILOT_PAGES.values()]
-    checks.append((len(pilot_titles) == len(set(pilot_titles)), "All five pilot page titles are unique"))
+    pilot_titles = [load_page(ROOT / "tools" / slug / "index.html")[1].title for slug in SEO_PAGES.values()]
+    checks.append((len(pilot_titles) == len(set(pilot_titles)), "All published tool page titles are unique"))
 
     sitemap_path = ROOT / "sitemap.xml"
     robots_path = ROOT / "robots.txt"
     sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.is_file() else ""
     robots = robots_path.read_text(encoding="utf-8") if robots_path.is_file() else ""
-    expected_urls = [SITE_BASE] + [f"{SITE_BASE}tools/{slug}/" for slug in PILOT_PAGES.values()]
-    checks.append((bool(sitemap) and all(url in sitemap for url in expected_urls), "Sitemap lists the homepage and all five pilot pages"))
+    expected_urls = [SITE_BASE] + [f"{SITE_BASE}tools/{slug}/" for slug in SEO_PAGES.values()]
+    checks.append((bool(sitemap) and all(url in sitemap for url in expected_urls), "Sitemap lists the homepage and all published tool pages"))
     checks.append((f"Sitemap: {SITE_BASE}sitemap.xml" in robots, "robots.txt references the sitemap"))
 
     with tempfile.TemporaryDirectory(prefix="prahalad-tools-qa-") as temp_dir:
