@@ -28,7 +28,8 @@
       'json':'tools/json-formatter/',
       'diff':'tools/text-diff/',
       'qr':'tools/qr-code-generator/',
-      'utm':'tools/utm-builder/'
+      'utm':'tools/utm-builder/',
+      'password':'tools/password-generator/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);
