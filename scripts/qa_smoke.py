@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Dependency-free smoke checks for Prahalad Tools."""
+"""Dependency-free static checks for Prahalad Tools and the SEO pilot routes."""
 from __future__ import annotations
 
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -12,90 +13,177 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "index.html"
-EXPECTED_TOOL_COUNT = 15
+APP_JS = ROOT / "assets/js/app.js"
+PDFJS_LOADER = ROOT / "assets/js/pdfjs-loader.js"
+CSS = ROOT / "assets/css/app.css"
+SITE_BASE = "https://prahalad37.github.io/prahalad-tools/"
+PILOT_PAGES = {
+    "image-resize": "image-resize",
+    "image-compress": "image-compressor",
+    "image-convert": "image-converter",
+    "pdf-merge": "pdf-merger",
+    "pdf-split": "pdf-splitter",
+}
 
 
-class MarkupInspector(HTMLParser):
-    def __init__(self) -> None:
+class Inspector(HTMLParser):
+    def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.ids: list[str] = []
-        self.html_lang = False
-        self.has_viewport = False
-        self.has_description = False
+        self.ids = []
+        self.links = []
+        self.title = ""
+        self.description = ""
+        self.canonical = ""
+        self.lang = False
+        self.viewport = False
+        self.json_ld = []
+        self.in_title = False
+        self.in_json = False
+        self.json_buffer = ""
 
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+    def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if values.get("id"):
-            self.ids.append(values["id"] or "")
+            self.ids.append(values["id"])
         if tag == "html" and values.get("lang"):
-            self.html_lang = True
+            self.lang = True
         if tag == "meta" and values.get("name", "").lower() == "viewport":
-            self.has_viewport = True
+            self.viewport = True
         if tag == "meta" and values.get("name", "").lower() == "description":
-            self.has_description = True
+            self.description = values.get("content") or ""
+        if tag == "link" and values.get("rel", "").lower() == "canonical":
+            self.canonical = values.get("href") or ""
+        if tag == "a" and values.get("href"):
+            self.links.append(values.get("href") or "")
+        if tag == "title":
+            self.in_title = True
+        if tag == "script" and values.get("type", "").lower() == "application/ld+json":
+            self.in_json = True
+            self.json_buffer = ""
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.in_json:
+            self.json_buffer += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag == "script" and self.in_json:
+            self.in_json = False
+            self.json_ld.append(self.json_buffer)
 
 
-def fail(message: str) -> None:
+def fail(message):
     print(f"FAIL: {message}", file=sys.stderr)
     sys.exit(1)
 
 
-def main() -> None:
-    if not HTML.is_file():
-        fail("index.html is missing")
-
-    source = HTML.read_text(encoding="utf-8")
-    parser = MarkupInspector()
+def load_page(path):
+    if not path.is_file():
+        fail(f"Required HTML page is missing: {path.relative_to(ROOT)}")
+    source = path.read_text(encoding="utf-8")
+    parser = Inspector()
     parser.feed(source)
     parser.close()
+    return source, parser
 
-    checks: list[tuple[bool, str]] = [
-        (parser.html_lang, "HTML language attribute is present"),
-        (parser.has_viewport, "responsive viewport metadata is present"),
-        (parser.has_description, "SEO description metadata is present"),
-        ("<title>" in source.lower() and "</title>" in source.lower(), "page title is present"),
-        ("@media(max-width:640px)" in source.replace(" ", ""), "mobile CSS breakpoint is present"),
-        ("Local-first processing" in source, "local-first privacy label is present"),
+
+def main():
+    source, home = load_page(HTML)
+    for required in (APP_JS, PDFJS_LOADER, CSS):
+        if not required.is_file():
+            fail(f"Shared asset is missing: {required.relative_to(ROOT)}")
+    app = APP_JS.read_text(encoding="utf-8")
+    css = CSS.read_text(encoding="utf-8")
+
+    checks = [
+        (home.lang, "Homepage language attribute is present"),
+        (home.viewport, "Homepage viewport metadata is present"),
+        (bool(home.title), "Homepage title is present"),
+        (bool(home.description), "Homepage meta description is present"),
+        (home.canonical == SITE_BASE, "Homepage self-canonical is correct"),
+        ("@media(max-width:640px)" in css.replace(" ", ""), "Mobile breakpoint exists in shared CSS"),
+        ("Local-first processing" in source, "Privacy label is present"),
+        ('href="assets/css/app.css"' in source, "Homepage loads shared stylesheet"),
+        ('src="assets/js/app.js"' in source, "Homepage loads shared application runtime"),
     ]
 
-    tool_section = source.split("const TOOLS = [", 1)
-    if len(tool_section) != 2:
-        fail("tool directory declaration was not found")
-    tool_section = tool_section[1].split("\n    ];", 1)[0]
+    section = app.split("const TOOLS = [", 1)
+    if len(section) != 2:
+        fail("Tool directory declaration is missing from app.js")
+    tool_section = section[1].split("\n    ];", 1)[0]
     tool_ids = re.findall(r"\{id:'([^']+)'", tool_section)
-    checks.append((len(tool_ids) == EXPECTED_TOOL_COUNT, f"exactly {EXPECTED_TOOL_COUNT} tool cards are declared (found {len(tool_ids)})"))
+    checks.append((len(tool_ids) == 15, f"Exactly 15 tool definitions exist (found {len(tool_ids)})"))
     if len(tool_ids) != len(set(tool_ids)):
-        fail("tool IDs must be unique")
+        fail("Tool IDs must be unique")
 
-    renderer_start = source.find("function renderTool(id)")
-    binder_start = source.find("function bindTool(id)")
-    binder_end = source.find("function bytes(n)", binder_start)
+    renderer_start = app.find("function renderTool(id)")
+    binder_start = app.find("function bindTool(id)")
+    binder_end = app.find("function bytes(n)", binder_start)
     if min(renderer_start, binder_start, binder_end) < 0:
-        fail("tool renderer or binder dispatcher was not found")
-    renderer = source[renderer_start:binder_start]
-    binder = source[binder_start:binder_end]
-
+        fail("Shared tool renderer/binder functions are missing")
+    renderer = app[renderer_start:binder_start]
+    binder = app[binder_start:binder_end]
     for tool_id in tool_ids:
-        checks.append((tool_id in renderer, f"{tool_id} has a UI renderer"))
-        checks.append((tool_id in binder, f"{tool_id} has an event binder"))
+        checks.append((tool_id in renderer, f"{tool_id} has a renderer"))
+        checks.append((tool_id in binder, f"{tool_id} has a binder"))
 
-    duplicates = sorted(k for k, count in Counter(parser.ids).items() if count > 1)
-    checks.append((not duplicates, "static HTML IDs are unique" + (f": {duplicates}" if duplicates else "")))
+    home_dupes = sorted(k for k, count in Counter(home.ids).items() if count > 1)
+    checks.append((not home_dupes, "Homepage static HTML IDs are unique"))
+    if not home.json_ld:
+        fail("Homepage structured data is missing")
+    try:
+        home_schema = json.loads(home.json_ld[0])
+    except json.JSONDecodeError as error:
+        fail(f"Homepage JSON-LD is invalid: {error}")
+    checks.append((home_schema.get("@type") == "WebSite", "Homepage WebSite JSON-LD is valid"))
 
-    scripts = re.findall(r"<script([^>]*)>([\s\S]*?)</script>", source, re.I)
-    inline_count = 0
+    for tool_id, slug in PILOT_PAGES.items():
+        page_path = ROOT / "tools" / slug / "index.html"
+        page_source, page = load_page(page_path)
+        canonical = f"{SITE_BASE}tools/{slug}/"
+        duplicates = sorted(k for k, count in Counter(page.ids).items() if count > 1)
+        schema_ok = False
+        if page.json_ld:
+            try:
+                schema_ok = json.loads(page.json_ld[0]).get("@type") == "BreadcrumbList"
+            except json.JSONDecodeError:
+                schema_ok = False
+        checks.extend([
+            (bool(page.title), f"{slug}: title present"),
+            (bool(page.description), f"{slug}: meta description present"),
+            (page.canonical == canonical, f"{slug}: self-canonical correct"),
+            (f'data-tool-page="{tool_id}"' in page_source, f"{slug}: tool route mapping correct"),
+            (schema_ok, f"{slug}: BreadcrumbList JSON-LD valid"),
+            (not duplicates, f"{slug}: static HTML IDs unique"),
+            ('href="../../assets/css/app.css"' in page_source, f"{slug}: shared stylesheet path correct"),
+            ('src="../../assets/js/app.js"' in page_source, f"{slug}: shared runtime path correct"),
+            ("<h1>" in page_source, f"{slug}: static H1 exists"),
+            (f"tools/{slug}/" in home.links, f"Homepage has a crawlable link to {slug}"),
+        ])
+
+    pilot_titles = [load_page(ROOT / "tools" / slug / "index.html")[1].title for slug in PILOT_PAGES.values()]
+    checks.append((len(pilot_titles) == len(set(pilot_titles)), "All five pilot page titles are unique"))
+
+    sitemap_path = ROOT / "sitemap.xml"
+    robots_path = ROOT / "robots.txt"
+    sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.is_file() else ""
+    robots = robots_path.read_text(encoding="utf-8") if robots_path.is_file() else ""
+    expected_urls = [SITE_BASE] + [f"{SITE_BASE}tools/{slug}/" for slug in PILOT_PAGES.values()]
+    checks.append((bool(sitemap) and all(url in sitemap for url in expected_urls), "Sitemap lists the homepage and all five pilot pages"))
+    checks.append((f"Sitemap: {SITE_BASE}sitemap.xml" in robots, "robots.txt references the sitemap"))
+
     with tempfile.TemporaryDirectory(prefix="prahalad-tools-qa-") as temp_dir:
-        for index, (attrs, body) in enumerate(scripts):
-            if not body.strip():
-                continue
-            extension = ".mjs" if 'type="module"' in attrs.lower() or "type='module'" in attrs.lower() else ".js"
-            script_path = Path(temp_dir) / f"inline-{index}{extension}"
-            script_path.write_text(body, encoding="utf-8")
-            result = subprocess.run(["node", "--check", str(script_path)], capture_output=True, text=True)
+        for source_file in (APP_JS, PDFJS_LOADER):
+            extension = ".mjs" if source_file == PDFJS_LOADER else ".js"
+            syntax_file = Path(temp_dir) / (source_file.stem + extension)
+            syntax_file.write_text(source_file.read_text(encoding="utf-8"), encoding="utf-8")
+            result = subprocess.run(["node", "--check", str(syntax_file)], capture_output=True, text=True)
             if result.returncode:
-                fail(f"inline JavaScript block {index} failed syntax check: {result.stderr.strip()}")
-            inline_count += 1
-    checks.append((inline_count > 0, f"{inline_count} inline JavaScript block(s) pass Node syntax check"))
+                fail(f"{source_file.relative_to(ROOT)} failed Node syntax check: {result.stderr.strip()}")
+    checks.append((True, "Shared JavaScript runtime passes Node syntax checks"))
 
     for passed, message in checks:
         print(f"{'PASS' if passed else 'FAIL'}: {message}")

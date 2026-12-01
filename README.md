@@ -116,3 +116,18 @@ The Phase 1 UI refresh keeps the 15 tool-processing functions intact while simpl
 - Automated browser coverage for the homepage plus all 15 utilities.
 
 Development takes place on `phase-1/minimal-ui-redesign`. Feature-branch and pull-request runs execute QA without publishing a preview; GitHub Pages deployment remains restricted to a verified push on `main`.
+
+
+## Phase 2 — Dedicated tool pages and SEO pilot
+
+The first SEO pilot publishes standalone, crawlable pages for five high-priority tools:
+
+- `/tools/image-resize/`
+- `/tools/image-compressor/`
+- `/tools/image-converter/`
+- `/tools/pdf-merger/`
+- `/tools/pdf-splitter/`
+
+The pages use one shared CSS and JavaScript runtime while keeping unique, source-rendered titles, descriptions, canonical URLs, breadcrumb structured data, instructions and tool-specific limitations. The homepage uses direct anchor links to the five pilot routes.
+
+The pages are static GitHub Pages documents. Selected files continue to be processed in the browser; no file-processing backend is introduced. The remaining ten tools stay available from the original homepage workspace while the five-page SEO pattern is validated.
