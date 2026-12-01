@@ -26,7 +26,8 @@
       'images-pdf':'tools/images-to-pdf/',
       'pdf-images':'tools/pdf-to-images/',
       'json':'tools/json-formatter/',
-      'diff':'tools/text-diff/'
+      'diff':'tools/text-diff/',
+      'qr':'tools/qr-code-generator/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);
