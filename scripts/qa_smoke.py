@@ -25,6 +25,7 @@ SEO_PAGES = {
     "pdf-split": "pdf-splitter",
     "pdf-compress": "pdf-compressor",
     "images-pdf": "images-to-pdf",
+    "pdf-images": "pdf-to-images",
 }
 
 
