@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Generate a random password in your browser. Choose a length from 8 to 128 characters and select lowercase, uppercase, numbers and symbols to include." />
+  <meta name="robots" content="index,follow" />
+  <title>Secure Password Generator Online | Prahalad Tools</title>
+  <link rel="canonical" href="https://prahalad37.github.io/prahalad-tools/tools/password-generator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Secure Password Generator Online | Prahalad Tools" />
+  <meta property="og:description" content="Generate a random password in your browser. Choose a length from 8 to 128 characters and select lowercase, uppercase, numbers and symbols to include." />
+  <meta property="og:url" content="https://prahalad37.github.io/prahalad-tools/tools/password-generator/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/css/app.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://prahalad37.github.io/prahalad-tools/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://prahalad37.github.io/prahalad-tools/#directory"},{"@type":"ListItem","position":3,"name":"Password generation","item":"https://prahalad37.github.io/prahalad-tools/tools/password-generator/"}]}</script>
+</head>
+<body class="tool-page" data-tool-page="password">
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="../../#home" aria-label="Prahalad Tools home">
+        <span class="logo" aria-hidden="true">P</span>
+        <span><span class="brand-name">Prahalad Tools</span><br><span class="brand-sub">Everyday digital utilities</span></span>
+      </a>
+      <div class="top-right">
+        <nav class="top-nav" aria-label="Main navigation">
+          <a href="../../#directory">All tools</a>
+          <a href="https://github.com/Prahalad37/prahalad-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span> Local-first processing</span>
+      </div>
+    </header>
+    <section class="seo-intro" id="toolIntro">
+      <nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#directory">Tools</a><span aria-hidden="true">/</span><span>Password generation</span></nav>
+      <span class="eyebrow">Prahalad Tools · Browser utility</span>
+      <h1>Generate a password online</h1>
+      <p class="seo-lead">Create a random password with adjustable length and character groups. The generator uses the browser Web Crypto API, includes at least one character from each selected group, and shuffles the result before displaying it.</p>
+      <div class="seo-feature-list"><div class="seo-feature">Choose 8–128 character length</div><div class="seo-feature">Select lowercase, uppercase, numbers and symbols</div><div class="seo-feature">Generate and copy a random password</div></div>
+      <h2>How to use this tool</h2>
+      <ol>
+        <li>Set the password length between 8 and 128 characters.</li>
+        <li>Select the character groups you want: lowercase letters, uppercase letters, numbers and symbols.</li>
+        <li>Select Generate secure password. Copy the result only when you are ready to store it in a trusted password manager.</li>
+      </ol>
+      <h2>Character groups and randomness</h2>
+      <p>You can choose lowercase letters, uppercase letters, digits and symbols. The generator adds at least one character from each selected group, fills the remaining positions from the combined selected characters, and securely shuffles the result. Random values are drawn with the browser Web Crypto API using <code>crypto.getRandomValues()</code>.</p>
+      <h2>Privacy and safe use</h2>
+      <p>Password generation happens in your browser. The tool does not send generated passwords to a Prahalad Tools processing server or provide a server-side password history. Copying uses the browser clipboard API and may depend on browser permission. Do not reuse passwords or share them with anyone. Store each password in a trusted password manager and avoid copying it on a device or clipboard you do not control.</p>
+      <h2>Frequently asked questions</h2>
+      <details class="seo-faq"><summary>What password length can I choose?</summary><p>The current generator accepts lengths from 8 to 128 characters.</p></details>
+      <details class="seo-faq"><summary>Can I choose which characters are included?</summary><p>Yes. Select any combination of lowercase, uppercase, numbers and symbols. The generated password includes at least one character from each selected group.</p></details>
+      <details class="seo-faq"><summary>Is the password sent to a server?</summary><p>No. Generation happens in your browser with the Web Crypto API. There is no password upload or password-history backend.</p></details>
+      <details class="seo-faq"><summary>Does the tool save my password?</summary><p>No. Copy the generated value and store it in a trusted password manager. The tool does not provide a save or account-sync feature.</p></details>
+    </section>
+    <section class="directory-view hide" id="directory" aria-label="Tool directory">
+      <div class="search-row"><div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" class="search" type="search" aria-label="Search tools" placeholder="Search tools by name or task…" autocomplete="off" /></div><span class="result-count" id="resultCount" aria-live="polite">15 tools available</span></div>
+      <div class="filters" id="filters" aria-label="Filter tools">
+        <button class="filter active" data-filter="All" type="button">All tools · 15</button><button class="filter" data-filter="Images" type="button">Images · 3</button><button class="filter" data-filter="PDF" type="button">PDF · 5</button><button class="filter" data-filter="Developer" type="button">Developer · 2</button><button class="filter" data-filter="Marketing" type="button">Marketing · 2</button><button class="filter" data-filter="Everyday" type="button">Everyday · 3</button>
+      </div>
+      <div class="section-heading"><div><h2>All tools</h2><p>Choose another utility. No account needed.</p></div></div><div class="tool-grid" id="toolGrid"></div>
+    </section>
+    <section class="work-view" id="workView" aria-live="polite">
+      <div class="back-row"><button class="back-btn" id="backBtn" type="button">← All tools</button><div class="work-head"><h2 id="workTitle">Tool</h2><p id="workDesc"></p></div></div>
+      <div class="work-card" id="toolWorkspace"></div>
+    </section>
+    <footer class="footer"><span><strong>Prahalad Tools</strong> · Be productive, not distracted.</span><span>Password generation runs locally in your browser. No password upload backend is used.</span></footer>
+  </main>
+  <noscript><p class="shell">Enable JavaScript to use the password generator. The instructions and capability details above remain available.</p></noscript>
+  <script src="../../assets/js/app.js" defer></script>
+</body>
+</html>
