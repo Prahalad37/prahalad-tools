@@ -120,7 +120,7 @@ Development takes place on `phase-1/minimal-ui-redesign`. Feature-branch and pul
 
 ## Phase 2 — Dedicated tool pages and SEO
 
-The first batch publishes standalone, crawlable pages for six high-priority tools:
+The first batch publishes standalone, crawlable pages for seven high-priority tools:
 
 - `/tools/image-resize/`
 - `/tools/image-compressor/`
@@ -128,7 +128,8 @@ The first batch publishes standalone, crawlable pages for six high-priority tool
 - `/tools/pdf-merger/`
 - `/tools/pdf-splitter/`
 - `/tools/pdf-compressor/`
+- `/tools/images-to-pdf/`
 
-The pages use one shared CSS and JavaScript runtime while keeping unique, source-rendered titles, descriptions, canonical URLs, breadcrumb structured data, instructions and tool-specific limitations. The homepage uses direct anchor links to the five pilot routes.
+The pages use one shared CSS and JavaScript runtime while keeping unique, source-rendered titles, descriptions, canonical URLs, breadcrumb structured data, instructions and tool-specific limitations. The homepage uses direct anchor links to all seven published pages.
 
-The pages are static GitHub Pages documents. Selected files continue to be processed in the browser; no file-processing backend is introduced. The remaining nine tools stay available from the homepage workspace and will receive dedicated pages in the next priority batches. The PDF compressor page explains its rasterized output, file/page limits and the fact that output size is not guaranteed to decrease.
+The pages are static GitHub Pages documents. Selected files continue to be processed in the browser; no file-processing backend is introduced. The remaining eight tools stay available from the homepage workspace and will receive dedicated pages in the next priority batches. The PDF compressor page explains its rasterized output, file/page limits and the fact that output size is not guaranteed to decrease. The Images to PDF page documents A4, US Letter and image-fit page sizes, white backgrounds for transparency, and browser-memory limits.
