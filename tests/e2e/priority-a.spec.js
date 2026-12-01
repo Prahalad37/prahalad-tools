@@ -443,7 +443,7 @@ test('Homepage exposes direct crawlable links to all six published tool pages', 
   }
 });
 
-test('Sitemap and robots files expose the five published tool URLs', async ({ page }) => {
+test('Sitemap and robots files expose the six published tool URLs', async ({ page }) => {
   const sitemapResponse = await page.request.get('/sitemap.xml');
   expect(sitemapResponse.ok()).toBeTruthy();
   const sitemap = await sitemapResponse.text();
