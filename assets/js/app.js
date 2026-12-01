@@ -23,7 +23,8 @@
       'pdf-merge':'tools/pdf-merger/',
       'pdf-split':'tools/pdf-splitter/',
       'pdf-compress':'tools/pdf-compressor/',
-      'images-pdf':'tools/images-to-pdf/'
+      'images-pdf':'tools/images-to-pdf/',
+      'pdf-images':'tools/pdf-to-images/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);
