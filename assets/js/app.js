@@ -29,7 +29,8 @@
       'diff':'tools/text-diff/',
       'qr':'tools/qr-code-generator/',
       'utm':'tools/utm-builder/',
-      'password':'tools/password-generator/'
+      'password':'tools/password-generator/',
+      'uuid-hash':'tools/uuid-hash/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);
