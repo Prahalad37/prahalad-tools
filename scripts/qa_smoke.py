@@ -32,6 +32,7 @@ SEO_PAGES = {
     "utm": "utm-builder",
     "password": "password-generator",
     "uuid-hash": "uuid-hash",
+    "calculator": "unit-date-time-calculator",
 }
 
 
