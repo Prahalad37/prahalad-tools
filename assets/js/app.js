@@ -25,7 +25,8 @@
       'pdf-compress':'tools/pdf-compressor/',
       'images-pdf':'tools/images-to-pdf/',
       'pdf-images':'tools/pdf-to-images/',
-      'json':'tools/json-formatter/'
+      'json':'tools/json-formatter/',
+      'diff':'tools/text-diff/'
     };
     let activeFilter='All';
     const $=s=>document.querySelector(s);
