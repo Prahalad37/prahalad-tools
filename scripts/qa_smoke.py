@@ -29,6 +29,7 @@ SEO_PAGES = {
     "json": "json-formatter",
     "diff": "text-diff",
     "qr": "qr-code-generator",
+    "utm": "utm-builder",
 }
 
 
