@@ -30,6 +30,7 @@ SEO_PAGES = {
     "diff": "text-diff",
     "qr": "qr-code-generator",
     "utm": "utm-builder",
+    "password": "password-generator",
 }
 
 
