@@ -80,10 +80,10 @@ async function openTool(page, id) {
   await expect(page.locator('#workView')).toHaveClass(/show/);
 }
 
-async function waitForPdfLibraries(page) {
+async function waitForPdfLibraries(page, includeZip = false) {
   await page.waitForFunction(
-    () => Boolean(window.PDFLib && window.JSZip),
-    null,
+    (requireZip) => Boolean(window.PDFLib && (!requireZip || window.JSZip)),
+    includeZip,
     { timeout: 30000 }
   );
 }
@@ -249,7 +249,7 @@ test('07 Images to PDF creates one A4 page per selected image', async ({ page })
 
 test('08 PDF to images exports every page into a PNG ZIP', async ({ page }) => {
   await openTool(page, 'pdf-images');
-  await waitForPdfLibraries(page);
+  await waitForPdfLibraries(page, true);
   await expect.poll(() => page.evaluate(() => Boolean(window.pdfjsLib))).toBe(false);
   await page.locator('#pdfFile').setInputFiles(fileUpload('qa-two-page.pdf', 'application/pdf', twoPagePdf));
   await page.locator('#renderScale').fill('1.5');
