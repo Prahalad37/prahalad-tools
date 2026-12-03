@@ -208,7 +208,7 @@ def main():
         assert_asset_policy(
             slug, page_sources[slug],
             ("qrcodejs/1.0.0",),
-            ("pdf-lib@1.17.1", "pdfjs-loader.js", "../../assets/js/app.js"),
+            ("pdf-lib@1.17.1", "../../assets/js/app.js"),
         )
     assert_asset_policy(
         "qr-code-generator", page_sources["qr-code-generator"],
@@ -223,9 +223,9 @@ def main():
         )
     checks.extend([
         ("let pdfJsPromise=null" in app, "PDF.js loader promise is lazy and shared"),
-        ("document.createElement('script')" in app and "data-pdfjs-loader" in app,
+        ("document.createElement('script')" in app and "data-pdfjs-loader" in app and "APP_SCRIPT_URL" in app,
          "PDF.js is injected only when getPdfJs is requested"),
-        ("PDF.js" in app, "Lazy PDF renderer has a clear user-facing error path"),
+        ("PDF renderer did not load." in app and "PDF renderer did not initialize." in app, "Lazy PDF renderer has a clear user-facing error path"),
     ])
 
     pilot_titles = [load_page(ROOT / "tools" / slug / "index.html")[1].title for slug in SEO_PAGES.values()]
