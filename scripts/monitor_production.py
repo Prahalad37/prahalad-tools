@@ -102,6 +102,8 @@ class PageInspector(HTMLParser):
         if tag == "h1":
             self.headings.append("")
             self._current_h1 = len(self.headings) - 1
+        if tag == "br" and self._current_h1 is not None:
+            self.headings[self._current_h1] += " "
         if tag == "a" and values.get("href"):
             self.links.append(values["href"])
         if tag == "a" and values.get("data-tool"):
@@ -151,7 +153,8 @@ def ensure_base_url(value: str) -> str:
 
 
 def fetch_url(url: str, *, timeout: float = DEFAULT_TIMEOUT,
-              retries: int = DEFAULT_RETRIES, max_bytes: int = MAX_HTML_BYTES) -> HttpResponse:
+              retries: int = DEFAULT_RETRIES, max_bytes: int = MAX_HTML_BYTES,
+              allow_truncate: bool = False) -> HttpResponse:
     """GET a URL without following redirects; retry only transient failures."""
     request = urllib.request.Request(
         url,
@@ -168,8 +171,8 @@ def fetch_url(url: str, *, timeout: float = DEFAULT_TIMEOUT,
                     raise MonitorError(f"HTTP {status}")
                 if final_url != url:
                     raise MonitorError(f"unexpected final URL after redirect: {final_url}")
-                body = response.read(max_bytes + 1)
-                if len(body) > max_bytes:
+                body = response.read(max_bytes if allow_truncate else max_bytes + 1)
+                if not allow_truncate and len(body) > max_bytes:
                     raise MonitorError(f"response exceeded inspection limit ({max_bytes} bytes)")
                 return HttpResponse(body, response.headers.get_content_type().lower(), status, final_url)
         except urllib.error.HTTPError as error:
@@ -328,7 +331,10 @@ def run_check(spec: dict, base_url: str, timeout: float, retries: int) -> CheckR
     started = time.monotonic()
     try:
         limit = MAX_HTML_BYTES if spec["kind"] in ("page", "sitemap", "robots") else MAX_ASSET_BYTES
-        response = fetch_url(spec["url"], timeout=timeout, retries=retries, max_bytes=limit)
+        response = fetch_url(
+            spec["url"], timeout=timeout, retries=retries, max_bytes=limit,
+            allow_truncate=spec["kind"] == "asset",
+        )
         kind = spec["kind"]
         if kind == "page":
             require_content_type(response, {"text/html"}, spec["name"])
