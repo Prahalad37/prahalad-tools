@@ -54,7 +54,6 @@ function runLighthouse(url, strategy, routeName) {
     '--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage',
     '--quiet', `--form-factor=${strategy}`,
     '--only-categories=performance',
-    '--throttling-method=simulate',
     '--max-wait-for-load=45000'
   ];
 
