@@ -44,8 +44,10 @@ jobs:
   browser-tests:
     name: Automated browser tests (15 utilities)
     needs: quality-check
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Keep browser QA on the stable Ubuntu 24.04 runner. Ubuntu 26.04's
+    # package mirror intermittently timed out while Playwright installed OS fonts.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -55,11 +57,46 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Install test dependencies
-        run: npm install --no-audit --no-fund
+      - name: Cache npm and Playwright browser downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package.json') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
 
-      - name: Install Chromium and system dependencies
-        run: npx playwright install --with-deps chromium
+      - name: Install test dependencies
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          set -euo pipefail
+          if npm install --no-audit --no-fund --prefer-offline \
+            --fetch-retries=2 \
+            --fetch-retry-mintimeout=10000 \
+            --fetch-retry-maxtimeout=30000 \
+            --fetch-timeout=180000; then
+            echo "Dependencies installed from the primary npm registry."
+          else
+            echo "::warning::Primary npm registry did not complete; retrying via the npm mirror."
+            npm install --no-audit --no-fund --prefer-offline \
+              --fetch-retries=2 \
+              --fetch-retry-mintimeout=10000 \
+              --fetch-retry-maxtimeout=30000 \
+              --fetch-timeout=180000 \
+              --registry=https://registry.npmmirror.com
+          fi
+
+      - name: Install Chromium
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx playwright install chromium || {
+            echo "::warning::Chromium download failed once; retrying."
+            npx playwright install chromium
+          }
 
       - name: Run automated browser regression suite
         run: npm test
