@@ -7,9 +7,9 @@ Prahalad Tools uses a dependency-free Python HTTP monitor for basic production a
 Each run performs 26 checks:
 
 - Homepage and all 15 published tool routes: HTTP 200 without redirects, expected page title and H1, shared CSS/runtime references, and the homepage's 15 crawlable tool links.
-- \`sitemap.xml\`: valid XML and all 16 expected page URLs.
-- \`robots.txt\`: wildcard user-agent, site-wide allow rule, and sitemap reference.
-- Shared local assets: \`assets/css/app.css\`, \`assets/js/app.js\`, and \`assets/js/pdfjs-loader.js\`.
+- `sitemap.xml`: valid XML and all 16 expected page URLs.
+- `robots.txt`: wildcard user-agent, site-wide allow rule, and sitemap reference.
+- Shared local assets: `assets/css/app.css`, `assets/js/app.js`, and `assets/js/pdfjs-loader.js`.
 - Pinned browser dependencies: pdf-lib, JSZip, QRCode.js, and the PDF.js module and worker.
 
 The monitor checks HTTP status, final URL, basic content type, and required page markers. It does not execute JavaScript in a browser or submit user input/files.
@@ -20,7 +20,7 @@ GitHub Actions runs the monitor hourly at minute 17 UTC (minute 17 of every hour
 
 To run it manually, open the repository's **Actions** tab, select **Production Availability Monitor**, choose **Run workflow**, select the branch, and start it.
 
-The workflow also runs on pull requests to \`main\`: safe local failure-detection tests run first, followed by a live production check. The existing deployment workflow remains unchanged.
+The workflow also runs on pull requests to `main`: safe local failure-detection tests run first, followed by a live production check. The existing deployment workflow remains unchanged.
 
 ## Results and alerts
 
@@ -34,12 +34,12 @@ No webhook, Slack, WhatsApp, or third-party alert secret is configured by this c
 
 The monitor uses only the Python standard library:
 
-\`\`\`bash
+```bash
 python scripts/monitor_production.py
 python tests/test_production_monitor.py
-\`\`\`
+```
 
-A different HTTP(S) target can be supplied for controlled testing with \`--base-url\`. The automated failure tests use a temporary local HTTP server to simulate a redirect, a missing resource (404), and incorrect page content. They do not modify or probe a third-party site.
+A different HTTP(S) target can be supplied for controlled testing with `--base-url`. The automated failure tests use a temporary local HTTP server to simulate a redirect, a missing resource (404), and incorrect page content. They do not modify or probe a third-party site.
 
 ## Operational limits
 
