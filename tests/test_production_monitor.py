@@ -27,7 +27,7 @@ class FixtureHandler(BaseHTTPRequestHandler):
             self.wfile.write(b"not found")
             return
         if self.path == "/bad.html":
-            body = b"<!doctype html><html><head><title>Wrong title</title></head><body><h1>Unexpected content</h1></body></html>"
+            body = b"<!doctype html><html><head><title>Wrong title</title></head><body><h1>Unexpected content</h1><p>" + (b"fixture " * 50) + b"</p></body></html>"
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
