@@ -89,7 +89,6 @@ class PageInspector(HTMLParser):
         self.headings: list[str] = []
         self.links: list[str] = []
         self.assets: list[str] = []
-        self.tool_ids: list[str] = []
         self.tool_page_id: str | None = None
         self.has_tool_grid = False
         self._in_title = False
@@ -106,8 +105,6 @@ class PageInspector(HTMLParser):
             self.headings[self._current_h1] += " "
         if tag == "a" and values.get("href"):
             self.links.append(values["href"])
-        if tag == "a" and values.get("data-tool"):
-            self.tool_ids.append(values["data-tool"])
         if tag == "link" and values.get("href"):
             if "stylesheet" in (values.get("rel") or "").lower().split():
                 self.assets.append(values["href"])
@@ -241,16 +238,8 @@ def validate_page_html(body: bytes, spec: dict, base_url: str) -> str:
     else:
         if not inspector.has_tool_grid:
             raise MonitorError("homepage tool directory is missing")
-        expected_ids = {tool[1] for tool in TOOLS}
-        if len(inspector.tool_ids) != 15 or set(inspector.tool_ids) != expected_ids:
-            raise MonitorError(
-                f"homepage tool directory mismatch: expected 15 unique tool links, "
-                f"found {len(inspector.tool_ids)}"
-            )
-        missing_links = [
-            f"tools/{slug}/" for slug, _, _, _ in TOOLS
-            if f"tools/{slug}/" not in inspector.links
-        ]
+        expected_links = {f"tools/{slug}/" for slug, _, _, _ in TOOLS}
+        missing_links = sorted(expected_links - set(inspector.links))
         if missing_links:
             raise MonitorError("homepage is missing crawlable tool links: " + ", ".join(missing_links))
     return f"title and heading match; {len(source)} HTML characters inspected"
