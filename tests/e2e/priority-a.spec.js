@@ -82,7 +82,15 @@ async function openTool(page, id) {
 
 async function waitForPdfLibraries(page) {
   await page.waitForFunction(
-    () => Boolean(window.PDFLib && window.JSZip && window.pdfjsLib),
+    () => Boolean(window.PDFLib && window.JSZip),
+    null,
+    { timeout: 30000 }
+  );
+}
+
+async function waitForPdfRenderer(page) {
+  await page.waitForFunction(
+    () => Boolean(window.pdfjsLib),
     null,
     { timeout: 30000 }
   );
@@ -206,9 +214,11 @@ test('06 PDF compressor returns a valid rasterized PDF with all pages', async ({
   await openTool(page, 'pdf-compress');
   await waitForPdfLibraries(page);
   await page.locator('#pdfFile').setInputFiles(fileUpload('qa-two-page.pdf', 'application/pdf', twoPagePdf));
+  await expect.poll(() => page.evaluate(() => Boolean(window.pdfjsLib))).toBe(false);
   await page.locator('#pdfScale').fill('1.2');
   await page.locator('#pdfQuality').fill('0.65');
   await page.locator('#compressPdf').click();
+  await waitForPdfRenderer(page);
   await expect(page.locator('#toolStatus')).toContainText('Finished');
   await expect(page.locator('#pdfOutput')).toContainText('Compact PDF created');
   const downloadPromise = page.waitForEvent('download');
@@ -240,10 +250,12 @@ test('07 Images to PDF creates one A4 page per selected image', async ({ page })
 test('08 PDF to images exports every page into a PNG ZIP', async ({ page }) => {
   await openTool(page, 'pdf-images');
   await waitForPdfLibraries(page);
+  await expect.poll(() => page.evaluate(() => Boolean(window.pdfjsLib))).toBe(false);
   await page.locator('#pdfFile').setInputFiles(fileUpload('qa-two-page.pdf', 'application/pdf', twoPagePdf));
   await page.locator('#renderScale').fill('1.5');
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#renderPdf').click();
+  await waitForPdfRenderer(page);
   await expect(page.locator('#toolStatus')).toContainText('Rendered 2 pages');
   const output = await readDownload(await downloadPromise);
   const zip = await JSZip.loadAsync(output);
@@ -434,6 +446,21 @@ test('The published tools have crawlable dedicated SEO routes', async ({ page })
     const schemaText = await page.locator('script[type="application/ld+json"]').textContent();
     expect(JSON.parse(schemaText)['@type']).toBe('BreadcrumbList');
     await expect(page.locator('.seo-intro')).toBeVisible();
+  }
+});
+
+test('Homepage and lightweight pages do not request heavyweight CDN libraries', async ({ page }) => {
+  const requests = [];
+  page.on('request', request => requests.push(request.url()));
+  await page.goto('/');
+  await expect(page.locator('#toolGrid [data-tool]')).toHaveCount(15);
+  expect(requests.some(url => /pdf-lib|jszip|qrcodejs|pdfjs-dist/.test(url))).toBe(false);
+
+  for (const slug of ['json-formatter', 'text-diff', 'utm-builder', 'password-generator', 'uuid-hash', 'unit-date-time-calculator']) {
+    requests.length = 0;
+    await page.goto('/tools/' + slug + '/');
+    await expect(page.locator('#workView')).toHaveClass(/show/);
+    expect(requests.some(url => /pdf-lib|jszip|qrcodejs|pdfjs-dist/.test(url))).toBe(false);
   }
 });
 
