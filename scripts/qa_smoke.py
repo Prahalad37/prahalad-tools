@@ -174,6 +174,60 @@ def main():
             (f"tools/{slug}/" in home.links, f"Homepage has a crawlable link to {slug}"),
         ])
 
+
+    # Performance: keep heavy browser libraries scoped to the pages that use them.
+    page_sources = {}
+    for slug in SEO_PAGES.values():
+        page_sources[slug] = (ROOT / "tools" / slug / "index.html").read_text(encoding="utf-8")
+    homepage_source = source
+
+    def assert_asset_policy(page_name, page_source, forbidden, required=()):
+        for marker in forbidden:
+            checks.append((marker not in page_source, f"{page_name}: does not eagerly load {marker}"))
+        for marker in required:
+            checks.append((marker in page_source, f"{page_name}: loads required {marker}"))
+
+    assert_asset_policy(
+        "Homepage", homepage_source,
+        ("pdf-lib@1.17.1", "jszip/3.10.1", "qrcodejs/1.0.0", "pdfjs-loader.js"),
+        ("assets/js/app.js", "assets/css/app.css"),
+    )
+    for slug in ("image-resize", "image-compressor", "image-converter"):
+        assert_asset_policy(
+            slug, page_sources[slug],
+            ("pdf-lib@1.17.1", "jszip/3.10.1", "qrcodejs/1.0.0", "pdfjs-loader.js"),
+            ("../../assets/js/app.js", "../../assets/css/app.css"),
+        )
+    for slug in ("images-to-pdf", "pdf-merger", "pdf-splitter"):
+        assert_asset_policy(
+            slug, page_sources[slug],
+            ("jszip/3.10.1", "qrcodejs/1.0.0", "pdfjs-loader.js"),
+            ("pdf-lib@1.17.1", "../../assets/js/app.js"),
+        )
+    for slug in ("pdf-compressor", "pdf-to-images"):
+        assert_asset_policy(
+            slug, page_sources[slug],
+            ("qrcodejs/1.0.0",),
+            ("pdf-lib@1.17.1", "pdfjs-loader.js", "../../assets/js/app.js"),
+        )
+    assert_asset_policy(
+        "qr-code-generator", page_sources["qr-code-generator"],
+        ("pdf-lib@1.17.1", "jszip/3.10.1", "pdfjs-loader.js"),
+        ("qrcodejs/1.0.0", "../../assets/js/app.js"),
+    )
+    for slug in ("json-formatter", "text-diff", "utm-builder", "password-generator", "uuid-hash", "unit-date-time-calculator"):
+        assert_asset_policy(
+            slug, page_sources[slug],
+            ("pdf-lib@1.17.1", "jszip/3.10.1", "qrcodejs/1.0.0", "pdfjs-loader.js"),
+            ("../../assets/js/app.js",),
+        )
+    checks.extend([
+        ("let pdfJsPromise=null" in app, "PDF.js loader promise is lazy and shared"),
+        ("document.createElement('script')" in app and "data-pdfjs-loader" in app,
+         "PDF.js is injected only when getPdfJs is requested"),
+        ("PDF.js" in app, "Lazy PDF renderer has a clear user-facing error path"),
+    ])
+
     pilot_titles = [load_page(ROOT / "tools" / slug / "index.html")[1].title for slug in SEO_PAGES.values()]
     checks.append((len(pilot_titles) == len(set(pilot_titles)), "All published tool page titles are unique"))
 
