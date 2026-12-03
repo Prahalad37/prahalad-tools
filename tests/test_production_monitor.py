@@ -77,6 +77,26 @@ class ProductionMonitorTests(unittest.TestCase):
         with self.assertRaisesRegex(monitor.MonitorError, "page title mismatch"):
             monitor.validate_page_html(response.body, spec, self.base)
 
+    def test_homepage_static_links_are_checked(self):
+        links = "".join(
+            f'<a href="tools/{slug}/">{slug}</a>'
+            for slug, _, _, _ in monitor.TOOLS
+        )
+        markup = (
+            '<!doctype html><html><head><title>Prahalad Tools — Free Everyday Online Utilities</title>'
+            '<link rel="stylesheet" href="assets/css/app.css"></head><body>'
+            '<h1>Everyday tools.<br>Less friction.</h1><div id="toolGrid"></div>'
+            '<script src="assets/js/app.js"></script>' + links + ('<p>content</p>' * 20)
+            + '</body></html>'
+        )
+        spec = {
+            "title": monitor.HOME_PAGE["title"],
+            "h1": monitor.HOME_PAGE["h1"],
+            "tool_id": None,
+        }
+        detail = monitor.validate_page_html(markup.encode("utf-8"), spec, self.base)
+        self.assertIn("title and heading match", detail)
+
     def test_valid_asset_content_type_is_accepted(self):
         response = monitor.fetch_url(self.base + "ok", timeout=2, retries=0)
         detail = monitor.validate_asset(response, "css", "Fixture stylesheet")
