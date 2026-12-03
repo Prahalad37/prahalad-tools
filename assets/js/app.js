@@ -220,12 +220,19 @@
       if(!pdfJsPromise){
         pdfJsPromise=new Promise((resolve,reject)=>{
           const existing=document.querySelector('script[data-pdfjs-loader]');
-          if(existing){existing.addEventListener('load',()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF renderer did not initialize.')),{once:true});existing.addEventListener('error',()=>reject(new Error('PDF renderer did not load. Check your internet connection.')),{once:true});return;}
+          if(existing){
+            existing.addEventListener('load',()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF renderer did not initialize.')),{once:true});
+            existing.addEventListener('error',()=>reject(new Error('PDF renderer did not load. Check your internet connection.')),{once:true});
+            return;
+          }
           const script=document.createElement('script');
-          script.type='module';
-          script.src=new URL('pdfjs-loader.js',APP_SCRIPT_URL).href;
+          script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
           script.dataset.pdfjsLoader='true';
-          script.addEventListener('load',()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF renderer did not initialize.')),{once:true});
+          script.addEventListener('load',()=>{
+            if(!window.pdfjsLib){reject(new Error('PDF renderer did not initialize.'));return;}
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            resolve(window.pdfjsLib);
+          },{once:true});
           script.addEventListener('error',()=>reject(new Error('PDF renderer did not load. Check your internet connection.')),{once:true});
           document.head.appendChild(script);
         }).catch(error=>{pdfJsPromise=null;throw error;});
