@@ -1,0 +1,82 @@
+name: Performance Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Audit coverage"
+        required: true
+        default: "full"
+        type: choice
+        options:
+          - full
+          - smoke
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "tools/**"
+      - "assets/**"
+      - "scripts/performance_audit.js"
+      - "package.json"
+      - ".github/workflows/performance.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse lab audit (informational budgets)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PERFORMANCE_AUDIT_MODE: ${{ github.event.inputs.mode || 'smoke' }}
+      LIGHTHOUSE_OUTPUT_DIR: performance-reports
+      PRAHALAD_TOOLS_BASE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:4173/' || 'https://prahalad37.github.io/prahalad-tools/' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Set up browser
+        run: |
+          npm install --no-save --no-audit --no-fund lighthouse@12.8.2
+          npx playwright install chromium
+
+      - name: Serve pull-request candidate locally
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/prahalad-tools-preview.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/prahalad-tools-preview.log
+          exit 1
+
+      - name: Run Lighthouse on mobile and desktop
+        id: audit
+        continue-on-error: true
+        run: node scripts/performance_audit.js
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: prahalad-tools-lighthouse-${{ github.run_number }}
+          path: performance-reports/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Keep initial lab thresholds informational
+        if: steps.audit.outcome != 'success'
+        run: echo "::warning::Some Lighthouse runs could not complete. Performance lab results are informational while a stable baseline is established."
