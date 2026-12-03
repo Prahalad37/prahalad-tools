@@ -58,7 +58,7 @@ jobs:
           node-version: "24"
 
       - name: Cache npm and Playwright browser downloads
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.npm
@@ -103,7 +103,7 @@ jobs:
 
       - name: Upload Playwright report and traces
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: prahalad-tools-playwright-report
           path: |
