@@ -1,4 +1,5 @@
 
+    const APP_SCRIPT_URL = document.currentScript?.src || new URL('assets/js/app.js', document.baseURI).href;
     const TOOLS = [
       {id:'image-resize',icon:'↗',title:'Image resize & crop',desc:'Change image dimensions and crop a selected area.',cat:'Images',tag:'Everyday'},
       {id:'image-compress',icon:'◒',title:'Image compressor',desc:'Reduce image file size and compare the result.',cat:'Images',tag:'Everyday'},
@@ -222,7 +223,7 @@
           if(existing){existing.addEventListener('load',()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF renderer did not initialize.')),{once:true});existing.addEventListener('error',()=>reject(new Error('PDF renderer did not load. Check your internet connection.')),{once:true});return;}
           const script=document.createElement('script');
           script.type='module';
-          script.src=new URL('pdfjs-loader.js',document.currentScript?.src||document.baseURI).href;
+          script.src=new URL('pdfjs-loader.js',APP_SCRIPT_URL).href;
           script.dataset.pdfjsLoader='true';
           script.addEventListener('load',()=>window.pdfjsLib?resolve(window.pdfjsLib):reject(new Error('PDF renderer did not initialize.')),{once:true});
           script.addEventListener('error',()=>reject(new Error('PDF renderer did not load. Check your internet connection.')),{once:true});
