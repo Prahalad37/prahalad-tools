@@ -37,6 +37,7 @@ jobs:
     env:
       PERFORMANCE_AUDIT_MODE: ${{ github.event.inputs.mode || 'smoke' }}
       LIGHTHOUSE_OUTPUT_DIR: performance-reports
+      PRAHALAD_TOOLS_BASE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:4173/' || 'https://prahalad37.github.io/prahalad-tools/' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -50,6 +51,17 @@ jobs:
         run: |
           npm install --no-save --no-audit --no-fund lighthouse@12.8.2
           npx playwright install chromium
+
+      - name: Serve pull-request candidate locally
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/prahalad-tools-preview.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/prahalad-tools-preview.log
+          exit 1
 
       - name: Run Lighthouse on mobile and desktop
         id: audit
